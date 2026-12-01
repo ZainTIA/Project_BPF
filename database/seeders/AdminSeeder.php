@@ -19,7 +19,7 @@ class AdminSeeder extends Seeder
                 'name' => 'Administrator',
                 'phone' => '081234567890',
                 'password' => Hash::make(
-                    env('ADMIN_PASSWORD', 'AdminSaints123!')
+                    env('ADMIN_PASSWORD', '123')
                 ),
                 'role' => UserRole::ADMIN,
             ]

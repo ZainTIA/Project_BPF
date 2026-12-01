@@ -2,28 +2,20 @@
 
 namespace Database\Seeders;
 
-
 use App\Models\Category;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
-
 
 class CategorySeeder extends Seeder
 {
     public function run(): void
     {
         $categories = [
-            'T-Shirts',
-            'Shirts',
-            'Jackets',
-            'Hoodies',
-            'Sweatshirts',
-            'Pants',
-            'Jeans',
-            'Shorts',
-            'Accessories',
+            'Kaos',
+            'Kemeja',
+            'Celana',
+            'Jaket',
         ];
-
 
         foreach ($categories as $name) {
             Category::updateOrCreate(
@@ -35,5 +27,12 @@ class CategorySeeder extends Seeder
                 ]
             );
         }
+
+        Category::whereNotIn('slug', [
+            'Kaos',
+            'kemeja',
+            'celana',
+            'jaket',
+        ])->update(['is_active' => false]);
     }
 }

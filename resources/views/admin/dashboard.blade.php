@@ -200,8 +200,7 @@
 
         <a href="#">Pengaturan</a>
 
-        <form action="{{ route('logout') }}"
-              method="POST" class="logout">
+        <form action="{{ route('logout') }}" method="POST" class="logout">
             @csrf
             <button type="submit">Logout</button>
         </form>
@@ -214,8 +213,7 @@
             <h1>Dashboard</h1>
 
             <div class="admin-info">
-                Administrator:
-                {{ auth()->user()->name }}
+                Administrator: {{ auth()->user()->name }}
             </div>
         </div>
 
@@ -231,22 +229,22 @@
 
             <div class="card">
                 <p>Total Produk</p>
-                <h2>0</h2>
+                <h2>{{ $totalProduk }}</h2>
             </div>
 
             <div class="card">
                 <p>Total Kategori</p>
-                <h2>0</h2>
+                <h2>{{ $totalKategori }}</h2>
             </div>
 
             <div class="card">
                 <p>Total Pesanan</p>
-                <h2>0</h2>
+                <h2>{{ $totalPesanan }}</h2>
             </div>
 
             <div class="card">
                 <p>Total Pelanggan</p>
-                <h2>0</h2>
+                <h2>{{ $totalPelanggan }}</h2>
             </div>
 
         </div>
