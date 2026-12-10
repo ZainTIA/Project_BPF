@@ -22,7 +22,7 @@ class CheckoutController extends Controller
     {
         $cartItems = CartItem::with([
             'product.primaryImage',
-            'product.category'
+            'product.category',
         ])
             ->where('user_id', Auth::id())
             ->get();
@@ -43,15 +43,28 @@ class CheckoutController extends Controller
         ));
     }
 
+    // Menampilkan konfirmasi pesanan
+    public function show(Order $order)
+    {
+        // Memastikan pelanggan hanya melihat pesanan miliknya
+        if ($order->user_id !== Auth::id()) {
+            abort(404);
+        }
+
+        $order->load('items');
+
+        return view('shop.order-success', compact('order'));
+    }
+
     // Memproses checkout
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'recipient_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
+            'recipient_name'   => ['required', 'string', 'max:255'],
+            'phone'            => ['required', 'string', 'max:20'],
             'shipping_address' => ['required', 'string', 'max:2000'],
-            'shipping_method' => ['required', 'in:regular,pickup'],
-            'notes' => ['nullable', 'string', 'max:1000'],
+            'shipping_method'  => ['required', 'in:regular,pickup'],
+            'notes'            => ['nullable', 'string', 'max:1000'],
         ]);
 
         $order = DB::transaction(function () use ($validated) {
@@ -66,7 +79,7 @@ class CheckoutController extends Controller
                 ]);
             }
 
-            $subtotal = 0;
+            $subtotal   = 0;
             $orderItems = [];
 
             foreach ($cartItems as $cartItem) {
@@ -75,8 +88,8 @@ class CheckoutController extends Controller
                     ->first();
 
                 if (
-                    !$product ||
-                    !$product->isAvailable() ||
+                    ! $product ||
+                    ! $product->isAvailable() ||
                     $product->stock < $cartItem->quantity
                 ) {
                     throw ValidationException::withMessages([
@@ -86,20 +99,20 @@ class CheckoutController extends Controller
                     ]);
                 }
 
-                $price = (float) $product->price;
-                $quantity = (int) $cartItem->quantity;
+                $price        = (float) $product->price;
+                $quantity     = (int) $cartItem->quantity;
                 $itemSubtotal = $price * $quantity;
 
                 $subtotal += $itemSubtotal;
 
                 $orderItems[] = [
-                    'product' => $product,
+                    'product'      => $product,
                     'product_name' => $product->name,
-                    'product_sku' => $product->sku,
+                    'product_sku'  => $product->sku,
                     'product_size' => $product->size,
-                    'price' => $price,
-                    'quantity' => $quantity,
-                    'subtotal' => $itemSubtotal,
+                    'price'        => $price,
+                    'quantity'     => $quantity,
+                    'subtotal'     => $itemSubtotal,
                 ];
             }
 
@@ -112,35 +125,35 @@ class CheckoutController extends Controller
             } while (Order::where('order_number', $orderNumber)->exists());
 
             $order = Order::create([
-                'order_number' => $orderNumber,
-                'user_id' => Auth::id(),
-                'recipient_name' => $validated['recipient_name'],
-                'phone' => $validated['phone'],
+                'order_number'     => $orderNumber,
+                'user_id'          => Auth::id(),
+                'recipient_name'   => $validated['recipient_name'],
+                'phone'            => $validated['phone'],
                 'shipping_address' => $validated['shipping_address'],
-                'shipping_method' => $validated['shipping_method'],
-                'subtotal' => $subtotal,
-                'shipping_cost' => $shippingCost,
-                'total_amount' => $subtotal + $shippingCost,
-                'status' => 'pending',
-                'notes' => $validated['notes'] ?? null,
+                'shipping_method'  => $validated['shipping_method'],
+                'subtotal'         => $subtotal,
+                'shipping_cost'    => $shippingCost,
+                'total_amount'     => $subtotal + $shippingCost,
+                'status'           => 'pending',
+                'notes'            => $validated['notes'] ?? null,
             ]);
 
             foreach ($orderItems as $item) {
                 $order->items()->create([
-                    'product_id' => $item['product']->id,
+                    'product_id'   => $item['product']->id,
                     'product_name' => $item['product_name'],
-                    'product_sku' => $item['product_sku'],
+                    'product_sku'  => $item['product_sku'],
                     'product_size' => $item['product_size'],
-                    'price' => $item['price'],
-                    'quantity' => $item['quantity'],
-                    'subtotal' => $item['subtotal'],
+                    'price'        => $item['price'],
+                    'quantity'     => $item['quantity'],
+                    'subtotal'     => $item['subtotal'],
                 ]);
 
-                $product = $item['product'];
+                $product         = $item['product'];
                 $product->stock -= $item['quantity'];
 
                 if ($product->stock <= 0) {
-                    $product->stock = 0;
+                    $product->stock  = 0;
                     $product->status = 'sold';
                 }
 
@@ -153,7 +166,7 @@ class CheckoutController extends Controller
         });
 
         return redirect()
-            ->route('shop.checkout')
-            ->with('success', 'Pesanan berhasil dibuat! Nomor pesanan: ' . $order->order_number);
+            ->route('shop.orders.show', $order->id)
+            ->with('success', 'Pesanan berhasil dibuat!');
     }
 }

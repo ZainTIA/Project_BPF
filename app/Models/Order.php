@@ -24,6 +24,11 @@ class Order extends Model
         'shipped_at',
         'completed_at',
         'cancelled_at',
+        'payment_method',
+        'payment_proof',
+        'payment_submitted_at',
+        'courier',
+        'tracking_number',
     ];
 
     protected function casts(): array
@@ -36,6 +41,7 @@ class Order extends Model
             'shipped_at' => 'datetime',
             'completed_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'payment_submitted_at' => 'datetime',
         ];
     }
 

@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,7 +185,8 @@
 
         <p>MAIN MENU</p>
 
-        <a href="{{ route('admin.dashboard') }}" class="active">
+        <a href="{{ route('admin.dashboard') }}"
+            class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
             Dashboard
         </a>
 
@@ -193,8 +194,15 @@
 
         <a href="{{ route('admin.products.index') }}">Produk</a>
         <a href="#">Kategori</a>
-        <a href="#">Pesanan</a>
-        <a href="#">Pelanggan</a>
+        <a href="{{ route('admin.orders.index') }}">Pesanan</a>
+        <a href="{{ route('admin.reports.sales') }}"
+            class="{{ request()->routeIs('admin.reports.sales') ? 'active' : '' }}">
+            Laporan Penjualan
+        </a>
+        <a href="{{ route('admin.customers.index') }}"
+            class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+            Pelanggan
+        </a>
 
         <p>ACCOUNT</p>
 
@@ -247,6 +255,11 @@
                 <h2>{{ $totalPelanggan }}</h2>
             </div>
 
+            <div class="card">
+                <p>Total Pendapatan</p>
+                <h2>Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h2>
+            </div>
+
         </div>
 
         <div class="section">
@@ -258,13 +271,53 @@
                 kategori, pesanan, hingga pelanggan.
             </p>
 
-            <p>
-                Silakan gunakan menu navigasi di sebelah kiri
-                untuk mengelola toko.
-            </p>
+        </div>
+
+        <div class="section" style="margin-top: 25px;">
+            <h3>5 Pesanan Terbaru</h3>
+
+            @if($latestOrders->count() > 0)
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background: #f5f5f5; text-align: left;">
+                            <th style="padding: 12px;">No. Pesanan</th>
+                            <th style="padding: 12px;">Pelanggan</th>
+                            <th style="padding: 12px;">Total</th>
+                            <th style="padding: 12px;">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach($latestOrders as $order)
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;">
+                                {{ $order->order_number }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                {{ $order->user->name ?? '-' }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                Rp {{ number_format($order->total_amount, 0, ',', '.') }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                {{ ucfirst($order->status) }}
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <p>Belum ada pesanan.</p>
+            @endif
         </div>
 
     </main>
 
 </body>
+
 </html>

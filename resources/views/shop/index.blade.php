@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -30,7 +29,7 @@
             color: inherit;
         }
 
-        /* NAVBAR */
+        /* ================= NAVBAR ================= */
 
         .navbar {
             background: #171717;
@@ -39,6 +38,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
+            z-index: 1000;
         }
 
         .logo {
@@ -48,23 +49,65 @@
             white-space: nowrap;
         }
 
+        /* BURGER BUTTON - DESKTOP DAN MOBILE */
+
+        .menu-toggle {
+            display: block;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            font-size: 25px;
+            padding: 5px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-left: auto;
+            transition: .3s;
+        }
+
+        .menu-toggle:hover {
+            background: white;
+            color: #171717;
+        }
+
+        /* NAVIGATION DROPDOWN */
+
         .nav-links {
-            display: flex;
-            gap: 25px;
-            align-items: center;
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 7%;
+            width: 270px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
             font-size: 13px;
+            background: #171717;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 10px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            z-index: 1001;
+        }
+
+        .nav-links.active {
+            display: flex;
         }
 
         .nav-links a {
+            display: block;
+            padding: 13px 18px;
             transition: .3s;
         }
 
         .nav-links a:hover {
             color: #c5b79e;
+            background: #252525;
         }
 
         .customer-name {
             color: #d6cbb9;
+            padding: 13px 18px;
+            border-top: 1px solid #333;
             white-space: nowrap;
         }
 
@@ -97,6 +140,12 @@
             font-weight: bold;
         }
 
+        /* LOGOUT */
+
+        .logout {
+            padding: 10px 18px;
+        }
+
         .logout button {
             background: transparent;
             border: 1px solid white;
@@ -112,7 +161,7 @@
             color: black;
         }
 
-        /* HERO */
+        /* ================= HERO ================= */
 
         .hero {
             margin: 35px auto;
@@ -175,7 +224,7 @@
             font-weight: bold;
         }
 
-        /* SECTION */
+        /* ================= SECTION ================= */
 
         .section {
             width: 86%;
@@ -199,7 +248,7 @@
             margin-top: 7px;
         }
 
-        /* CATEGORIES */
+        /* ================= CATEGORIES ================= */
 
         .categories {
             display: grid;
@@ -242,7 +291,73 @@
             font-size: 12px;
         }
 
-        /* PRODUCTS */
+
+
+
+        /* ================= PRODUCT FILTER ================= */
+
+        .product-filter {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #e9e0d2;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .product-filter select {
+            padding: 11px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            font-size: 13px;
+            min-width: 180px;
+            cursor: pointer;
+        }
+
+        .filter-button {
+            background: #171717;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .filter-button:hover {
+            background: #747b58;
+        }
+
+        .reset-button {
+            color: #171717;
+            border: 1px solid #171717;
+            padding: 11px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .reset-button:hover {
+            background: #171717;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .product-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .product-filter select,
+            .filter-button,
+            .reset-button {
+                width: 100%;
+            }
+        }
+
+        /* ================= PRODUCTS ================= */
 
         .products {
             display: grid;
@@ -332,7 +447,7 @@
             border-radius: 6px;
         }
 
-        /* FOOTER */
+        /* ================= FOOTER ================= */
 
         footer {
             background: #171717;
@@ -348,9 +463,10 @@
             margin-top: 10px;
         }
 
-        /* RESPONSIVE */
+        /* ================= TABLET ================= */
 
         @media (max-width: 1000px) {
+
             .products {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -362,13 +478,23 @@
             .hero h1 {
                 font-size: 38px;
             }
+
+            .navbar {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .nav-links {
+                right: 4%;
+            }
         }
 
+        /* ================= MOBILE ================= */
+
         @media (max-width: 700px) {
+
             .navbar {
                 padding: 18px 5%;
-                flex-wrap: wrap;
-                gap: 18px;
             }
 
             .logo {
@@ -376,11 +502,11 @@
             }
 
             .nav-links {
-                width: 100%;
-                justify-content: flex-start;
-                gap: 15px;
-                flex-wrap: wrap;
+                right: 5%;
+                width: 90%;
             }
+
+            /* HERO */
 
             .hero {
                 width: 92%;
@@ -396,9 +522,13 @@
                 display: none;
             }
 
+            /* SECTION */
+
             .section {
                 width: 92%;
             }
+
+            /* CATEGORIES */
 
             .categories {
                 grid-template-columns: repeat(2, 1fr);
@@ -412,6 +542,8 @@
             .category-card h3 {
                 font-size: 17px;
             }
+
+            /* PRODUCTS */
 
             .products {
                 grid-template-columns: repeat(2, 1fr);
@@ -431,18 +563,28 @@
             }
         }
 
+        /* ================= SMALL MOBILE ================= */
+
         @media (max-width: 360px) {
+
             .categories {
                 grid-template-columns: 1fr;
             }
-        }
 
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- ================= NAVBAR ================= -->
 
     <nav class="navbar">
 
@@ -450,31 +592,83 @@
             SAINTS LASTSONS.
         </a>
 
-        <div class="nav-links">
+        <!-- BURGER BUTTON -->
 
-            <a href="{{ route('shop.index') }}">Home</a>
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navLinks">
 
-            <a href="#categories">Categories</a>
+            ☰
 
-            <a href="#products">Products</a>
+        </button>
 
-            <!-- KERANJANG -->
+        <!-- NAVIGATION LINKS -->
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="{{ route('shop.index') }}">
+                Home
+            </a>
+
+            <a href="#categories">
+                Categories
+            </a>
+
+            <a href="#products">
+                Products
+            </a>
+
+            <!-- CART -->
 
             <a href="{{ route('shop.cart') }}" class="cart-link">
+
                 🛒 KERANJANG
 
                 <span class="cart-count">
                     {{ $cartCount ?? 0 }}
                 </span>
+
             </a>
+
+            <!-- ORDER HISTORY -->
+
+            <a href="{{ route('shop.orders.index') }}">
+                📦 RIWAYAT PESANAN
+            </a>
+
+            <!-- Notifikasi-->
+            <a href="{{ route('shop.notifications.index') }}">
+                🔔 NOTIFIKASI
+
+                @php
+                $unreadCount = \App\Models\Notification::where('user_id', Auth::id())
+                ->where('is_read', false)
+                ->count();
+                @endphp
+
+                @if($unreadCount > 0)
+                <span class="cart-count">
+                    {{ $unreadCount }}
+                </span>
+                @endif
+            </a>
+
+            <!-- CUSTOMER NAME -->
+            <a href="{{ route('shop.profile') }}">👤 PROFIL SAYA</a>
 
             <span class="customer-name">
                 {{ Auth::user()->name }}
             </span>
 
+            <!-- LOGOUT -->
+
             <form action="{{ route('logout') }}"
-                  method="POST"
-                  class="logout">
+                method="POST"
+                class="logout">
 
                 @csrf
 
@@ -489,7 +683,7 @@
     </nav>
 
 
-    <!-- HERO -->
+    <!-- ================= HERO ================= -->
 
     <section class="hero">
 
@@ -523,15 +717,17 @@
     </section>
 
 
-    <!-- CATEGORIES -->
+    <!-- ================= CATEGORIES ================= -->
 
     <section class="section" id="categories">
 
         <div class="section-heading">
+
             <div>
                 <h2>Explore Categories</h2>
                 <p>Find your favorite style.</p>
             </div>
+
         </div>
 
         <div class="categories">
@@ -561,9 +757,10 @@
     </section>
 
 
-    <!-- PRODUCTS -->
+    <!-- ================= PRODUCTS ================= -->
 
     <section class="section" id="products">
+
 
         <div class="section-heading">
             <div>
@@ -572,76 +769,112 @@
             </div>
         </div>
 
+        <form action="{{ route('shop.index') }}" method="GET" class="product-filter">
+
+            <select name="category">
+                <option value="">Semua Kategori</option>
+
+                @foreach($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ request('category') == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+                @endforeach
+            </select>
+
+            <select name="sort">
+                <option value="">Produk Terbaru</option>
+                <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>
+                    Harga Terendah
+                </option>
+                <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>
+                    Harga Tertinggi
+                </option>
+                <option value="oldest" {{ request('sort') == 'oldest' ? 'selected' : '' }}>
+                    Produk Terlama
+                </option>
+            </select>
+
+            <button type="submit" class="filter-button">
+                Terapkan Filter
+            </button>
+
+            <a href="{{ route('shop.index') }}" class="reset-button">
+                Reset
+            </a>
+
+        </form>
+
         <div class="products">
+
 
             @forelse($products as $product)
 
-                <a href="{{ route('shop.detail', $product->slug) }}"
-                   class="product-card">
+            <a href="{{ route('shop.detail', $product->slug) }}"
+                class="product-card">
 
-                    <div class="product-image">
+                <div class="product-image">
 
-                        @if($product->primaryImage && $product->primaryImage->image_path)
+                    @if($product->primaryImage && $product->primaryImage->image_path)
 
-                            <img
-                                src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
-                                alt="{{ $product->primaryImage->alt_text ?? $product->name }}"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
+                    <img
+                        src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
+                        alt="{{ $product->primaryImage->alt_text ?? $product->name }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
-                            <div class="image-placeholder" style="display:none;">
-                                SAINTS LASTSONS
-                            </div>
-
-                        @else
-
-                            <div class="image-placeholder">
-                                SAINTS LASTSONS
-                            </div>
-
-                        @endif
-
+                    <div class="image-placeholder" style="display:none;">
+                        SAINTS LASTSONS
                     </div>
 
-                    <div class="product-info">
+                    @else
 
-                        <small>
-                            {{ $product->category->name ?? 'Collection' }}
-                        </small>
-
-                        <h3>
-                            {{ $product->name }}
-                        </h3>
-
-                        <div class="price">
-                            Rp {{ number_format($product->price, 0, ',', '.') }}
-                        </div>
-
-                        <div class="product-description">
-                            {{ $product->description ?: 'Belum ada deskripsi produk.' }}
-                        </div>
-
-                        <div class="product-detail">
-                            Size: {{ $product->size ?? '-' }}
-                            |
-                            Stock: {{ $product->stock }}
-                        </div>
-
+                    <div class="image-placeholder">
+                        SAINTS LASTSONS
                     </div>
 
-                </a>
+                    @endif
+
+                </div>
+
+                <div class="product-info">
+
+                    <small>
+                        {{ $product->category->name ?? 'Collection' }}
+                    </small>
+
+                    <h3>
+                        {{ $product->name }}
+                    </h3>
+
+                    <div class="price">
+                        Rp {{ number_format($product->price, 0, ',', '.') }}
+                    </div>
+
+                    <div class="product-description">
+                        {{ $product->description ?: 'Belum ada deskripsi produk.' }}
+                    </div>
+
+                    <div class="product-detail">
+                        Size: {{ $product->size ?? '-' }}
+                        |
+                        Stock: {{ $product->stock }}
+                    </div>
+
+                </div>
+
+            </a>
 
             @empty
 
-                <div class="empty-products">
+            <div class="empty-products">
 
-                    <h3>Belum Ada Produk</h3>
+                <h3>Belum Ada Produk</h3>
 
-                    <p>
-                        Produk terbaru akan segera hadir.
-                    </p>
+                <p>
+                    Produk terbaru akan segera hadir.
+                </p>
 
-                </div>
+            </div>
 
             @endforelse
 
@@ -650,7 +883,7 @@
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- ================= FOOTER ================= -->
 
     <footer>
 
@@ -667,5 +900,65 @@
 
     </footer>
 
+
+    <!-- ================= JAVASCRIPT BURGER MENU ================= -->
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        // Buka dan tutup menu
+
+        menuToggle.addEventListener('click', function(event) {
+
+            event.stopPropagation();
+
+            navLinks.classList.toggle('active');
+
+            const isOpen = navLinks.classList.contains('active');
+
+            menuToggle.setAttribute('aria-expanded', isOpen);
+
+            menuToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
+
+        });
+
+        // Tutup menu setelah link diklik
+
+        navLinks.querySelectorAll('a').forEach(function(link) {
+
+            link.addEventListener('click', function() {
+
+                navLinks.classList.remove('active');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+                menuToggle.innerHTML = '&#9776;';
+
+            });
+
+        });
+
+        // Tutup menu jika klik di luar navbar
+
+        document.addEventListener('click', function(event) {
+
+            if (
+                !menuToggle.contains(event.target) &&
+                !navLinks.contains(event.target)
+            ) {
+
+                navLinks.classList.remove('active');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+                menuToggle.innerHTML = '&#9776;';
+
+            }
+
+        });
+    </script>
+
 </body>
+
 </html>
