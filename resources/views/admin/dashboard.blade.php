@@ -193,7 +193,7 @@
         <p>MANAGEMENT</p>
 
         <a href="{{ route('admin.products.index') }}">Produk</a>
-        <a href="#">Kategori</a>
+
         <a href="{{ route('admin.orders.index') }}">Pesanan</a>
         <a href="{{ route('admin.reports.sales') }}"
             class="{{ request()->routeIs('admin.reports.sales') ? 'active' : '' }}">
@@ -204,9 +204,7 @@
             Pelanggan
         </a>
 
-        <p>ACCOUNT</p>
 
-        <a href="#">Pengaturan</a>
 
         <form action="{{ route('logout') }}" method="POST" class="logout">
             @csrf

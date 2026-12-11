@@ -150,16 +150,17 @@
         <p>MANAGEMENT</p>
 
         <a href="{{ route('admin.products.index') }}">Produk</a>
-        <a href="#">Kategori</a>
+
         <a href="{{ route('admin.orders.index') }}"
             class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
             Pesanan
         </a>
+        
         <a href="#">Pelanggan</a>
 
         <p>ACCOUNT</p>
 
-        <a href="#">Pengaturan</a>
+
 
         <form action="{{ route('logout') }}" method="POST" class="logout">
             @csrf
