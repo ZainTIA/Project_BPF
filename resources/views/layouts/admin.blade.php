@@ -156,7 +156,10 @@
             Pesanan
         </a>
         
-        <a href="#">Pelanggan</a>
+        <a href="{{ route('admin.customers.index') }}"
+            class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+            Pelanggan
+        </a>
 
         <p>ACCOUNT</p>
 
